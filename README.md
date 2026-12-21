@@ -5,6 +5,40 @@ Backend for order dispatch and live tracking (one city, ~50k orders/day). Built 
 - API docs: `/docs` (Swagger UI), raw spec at `/docs/json`
 - Live tracking: SSE on `GET /api/orders/:id/track`
 
+Live: https://tomato-live-h44w.onrender.com (docs at `/docs`). It's on Render's free tier, so the first request after idle can take ~1 minute.
+
+Architecture, data model and trade-offs are in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Feature status
+
+| Item | Status |
+|---|---|
+| M1 auth, roles, validation, error format | done |
+| M2 state machine, idempotent create | done |
+| M3 rider locations in Redis GEO, offline after 60s | done |
+| M4 queue-driven dispatch, 30s offers, concurrency safe | done |
+| M5 SSE tracking with live ETA | done |
+| M6 signed payment webhook, replay protection | done |
+| M7 AI support with tool calls, delay classification | done (Claude needs `ANTHROPIC_API_KEY`, rules fallback otherwise) |
+| G1 dispatch race tests | done |
+| G2 simulator (riders + orders) | done |
+| Bonus: batching, surge-aware assignment, rate limiting | done |
+| Frontend | not built (API only) |
+
+## Test logins
+
+- Easiest: `POST /api/eval/actors` with `{"riders": 3, "restaurants": 1, "customers": 2}` returns ready-to-use tokens for every role, including an admin token.
+- Admin login: `POST /api/auth/login` with `admin@tomato.dev` and the `ADMIN_PASSWORD` set on the deployment.
+- Or register your own: `POST /api/auth/register` with role `customer`, `restaurant` (needs `location`) or `rider`.
+
+## AI usage log
+
+- Used Claude Code (Anthropic) as a coding assistant through the project: scaffolding modules, writing SQL for the dispatch path, the integration tests, the simulator and the Postman collection, and drafting docs.
+- Design decisions I made and checked: keeping assignment safety in Postgres constraints, the offer/expiry flow, SSE over WebSocket, the payment replay rules.
+- A real bug caught by the race tests: concurrent accepts read a stale offer status after waiting on the order lock; fixed by re-reading the offer after taking the lock.
+- Everything was verified by running the test suite, a 300-order/100-rider simulation and the Postman collection against the live deployment.
+- The support endpoint itself calls Claude (`claude-opus-5-5`) when a key is configured.
+
 ## Quick start
 
 ```bash
