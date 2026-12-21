@@ -22,12 +22,12 @@ const CreateOrder = Type.Object({
   delivery_location: Type.Optional(LatLng),
   total: Type.Optional(Type.Number({ minimum: 0, maximum: 1_000_000 })),
   notes: Type.Optional(Type.String({ maxLength: 500 })),
-});
+}, { examples: [{ restaurant_id: '00000000-0000-0000-0000-000000000000', items: [{ name: 'Masala Dosa', quantity: 2, price: 120 }], delivery: { lat: 12.975, lng: 77.6 } }] });
 
 const StatusChange = Type.Object({
   status: Type.String({ description: `One of ${STATUSES.join(', ')}` }),
   reason: Type.Optional(Type.String({ maxLength: 300 })),
-});
+}, { examples: [{ status: 'ACCEPTED' }] });
 
 const ListQuery = Type.Object({
   status: Type.Optional(Type.String()),

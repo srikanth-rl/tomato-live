@@ -6,7 +6,7 @@ import { answerQuestion } from './agent.js';
 const Ask = Type.Object({
   question: Type.String({ minLength: 1, maxLength: 1000 }),
   order_id: Type.Optional(Uuid),
-});
+}, { examples: [{ question: 'Where is my order?' }] });
 
 export default async function supportRoutes(fastify: FastifyInstance) {
   const app = fastify.withTypeProvider<TypeBoxTypeProvider>();

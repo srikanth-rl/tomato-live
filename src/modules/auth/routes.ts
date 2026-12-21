@@ -15,9 +15,12 @@ const Register = Type.Object({
   location: Type.Optional(LatLng),
   capacity: Type.Optional(Type.Integer({ minimum: 1, maximum: 5 })),
   prep_minutes: Type.Optional(Type.Integer({ minimum: 1, maximum: 120 })),
-});
+}, { examples: [{ name: 'Asha', email: 'asha@example.com', password: 'password123', role: 'customer', location: { lat: 12.9716, lng: 77.5946 } }] });
 
-const Login = Type.Object({ email: Type.String({ format: 'email' }), password: Type.String({ minLength: 1 }) });
+const Login = Type.Object(
+  { email: Type.String({ format: 'email' }), password: Type.String({ minLength: 1 }) },
+  { examples: [{ email: 'asha@example.com', password: 'password123' }] },
+);
 
 const publicUser = (u: any) => ({ id: u.id, role: u.role, name: u.name, email: u.email });
 

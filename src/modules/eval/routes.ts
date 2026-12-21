@@ -12,7 +12,7 @@ const Actors = Type.Object({
   customers: Type.Optional(Type.Integer({ minimum: 0, maximum: 5000, default: 0 })),
   near: Type.Optional(LatLng),
   rider_capacity: Type.Optional(Type.Integer({ minimum: 1, maximum: 5, default: 2 })),
-});
+}, { examples: [{ riders: 3, restaurants: 1, customers: 2, near: { lat: 12.9716, lng: 77.5946 }, rider_capacity: 2 }] });
 
 const SPREAD_M: Record<string, number> = { restaurant: 1500, customer: 3500, rider: 2500 };
 

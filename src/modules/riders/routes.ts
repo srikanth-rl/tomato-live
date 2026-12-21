@@ -12,7 +12,7 @@ const Ping = Type.Object({
   lng: Type.Number({ minimum: -180, maximum: 180 }),
   speed: Type.Optional(Type.Number({ minimum: 0, maximum: 60, description: 'metres per second' })),
   heading: Type.Optional(Type.Number({ minimum: 0, maximum: 360 })),
-});
+}, { examples: [{ lat: 12.9716, lng: 77.5946, speed: 5 }] });
 
 const OfferParams = Type.Object({ id: Uuid, offerId: Uuid });
 
