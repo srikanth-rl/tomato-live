@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: tomato-live
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tomato-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: tomato-kv
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_SECRET
+        value: whsec_aiopen_r2_test
+      - key: EVAL_ENABLED
+        value: "true"
+      - key: ADMIN_EMAIL
+        value: admin@tomato.dev
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
+
+  - type: keyvalue
+    name: tomato-kv
+    plan: free
+    region: singapore
+    maxmemoryPolicy: noeviction
+    ipAllowList: []
+
+databases:
+  - name: tomato-db
+    plan: free
+    region: singapore
+    databaseName: tomato
+    user: tomato
