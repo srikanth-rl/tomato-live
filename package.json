@@ -1,0 +1,36 @@
+{
+  "name": "tomato-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/server.js",
+    "migrate": "tsx src/migrate.ts",
+    "test": "node --import tsx --test --test-concurrency=1 test/*.test.ts",
+    "simulate": "tsx scripts/simulate.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "@fastify/jwt": "^10.2.9",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/type-provider-typebox": "^6.3.1",
+    "bullmq": "^6.9.0",
+    "fastify": "^5.12.10",
+    "fastify-plugin": "^6.0.1",
+    "ioredis": "^6.1.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "description": "Order dispatch and live tracking backend"
+}

@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tomato
+      POSTGRES_PASSWORD: tomato
+      POSTGRES_DB: tomato
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory-policy", "noeviction", "--save", ""]
+    ports: ["6380:6379"]
+  app:
+    profiles: [app]
+    build: .
+    depends_on: [postgres, redis]
+    environment:
+      DATABASE_URL: postgres://tomato:tomato@postgres:5432/tomato
+      REDIS_URL: redis://redis:6379
+      EVAL_ENABLED: "true"
+      JWT_SECRET: local-dev-secret
+      PAYMENT_WEBHOOK_SECRET: whsec_aiopen_r2_test
+    ports: ["3000:3000"]
+volumes:
+  pgdata:
